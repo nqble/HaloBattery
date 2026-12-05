@@ -1,6 +1,6 @@
 # 4K 修正：读数已验证，恢复未解决
 
-更新于 2026 年 11 月 26 日（太平洋时间）。[HaloBattery 1.18.0 稳定版](https://github.com/HeyOkay/HaloBattery/releases/tag/v1.18.0) 包含来自 [PR #479](https://github.com/HeyOkay/HaloBattery/pull/479) 的受保护 A1 诊断功能，以及启动保护修复 [#587](https://github.com/HeyOkay/HaloBattery/pull/587)。常规的 4K 轮询仍处于禁用状态；本版本未启用常规 4K 支持，也未解决持续卡死问题。
+状态更新于 2026 年 12 月 5 日（太平洋时间）。下方的打包构建检查执行于 11 月 26 日。[HaloBattery 1.18.0 稳定版](https://github.com/HeyOkay/HaloBattery/releases/tag/v1.18.0) 包含来自 [PR #479](https://github.com/HeyOkay/HaloBattery/pull/479) 的受保护 A1 诊断功能，以及启动保护修复 [#587](https://github.com/HeyOkay/HaloBattery/pull/587)。常规的 4K 轮询仍处于禁用状态；本版本未启用常规 4K 支持，也未解决持续卡死问题。
 
 ## 经验证的稳定诊断构建版本
 
@@ -44,9 +44,11 @@ Janlhin 修正后的超时补丁仍为独立存在的、经软件测试验证的
 
 ## 需要进一步证据
 
-确定官方工具在报告恢复情况时的行为。已准备一种可选的捕获方法，但尚未执行：在发生故障前准备仅针对鼠标接收器的 USB 抓包，记录一次自然故障，检查仅重新打开 HaloBattery 是否能恢复，然后仅让一个读取器运行，捕获与供应商工具相关的恢复过程。这不表示已有新的测试结果，也不表示测试者已同意参与。
+[12 月 5 日的上游更新](https://github.com/HeyOkay/HaloBattery/issues/324#issuecomment-7435916857) 记录了商定的捕获方法；结果尚未收到。在一次自然发生且仍持续的故障期间，打开官方工具前记录一次明确诊断，工具关闭后再记录一次，每次只使用一个读取器。如果第一次诊断成功，或传输阻塞/失败，则停止操作。此方法取代了此前的托盘重新打开比较；常规的 4K 轮询仍保持暂停。未建立新的硬件发现或恢复序列。
 
-在审核完成前，请对原始捕获内容保密。显示过滤器并不等同于匿名化。请勿重放未知供应商的命令，也不要从 OP1w 类比中添加 `0x0F`。声称已恢复需要以下证据：已捕获的故障、可支持的操作、后续接受的读数，以及可在不出现意外唤醒/睡眠变化的情况下复现的行为。
+[casparas123 建议检查 `FF02:0001` 上的通知](https://github.com/HeyOkay/HaloBattery/issues/324#issuecomment-7436780578)，包括端点 `0x82` 以及功能流量。 [Vole 部分 4a](https://github.com/johanneszab/vole/blob/4ba29dea54b4628df03cfe2f94f4576c124afd80/re/PROTOCOL.md#4a-the-notification-channel) 在 OP1 硬件上记录了相关内容；XM2w 的行为及备用电量读取方案的适用性仍有待验证。 如果已记录传输，则仅针对接收器的捕获已包含此端点。 缺少事件会导致结论不明确，尤其是在没有活动通知读取器的情况下。 [是否需要独立监听器，仍待结果明确后再决定](https://github.com/HeyOkay/HaloBattery/issues/324#issuecomment-7436892637)。
+
+在另行审查和达成一致之前，请对原始捕获数据进行保密。不要添加监听器、重放供应商命令，或仅凭此线索启用 `0x0F` 恢复。仅凭通知无法确定停滞原因、读取新鲜度或安全的恢复方法。
 
 ## 下载和上下文
 
