@@ -1,6 +1,6 @@
 # 4K correction: readings verified, recovery unresolved
 
-Updated November 26, 2026 (Pacific). [HaloBattery 1.18.0 stable](https://github.com/HeyOkay/HaloBattery/releases/tag/v1.18.0) includes guarded A1 diagnostics from [PR #479](https://github.com/HeyOkay/HaloBattery/pull/479) and startup guard fix [#587](https://github.com/HeyOkay/HaloBattery/pull/587). Normal 4K polling remains disabled; this is not a support-enabling or recovery-fix release.
+Status updated December 5, 2026 (Pacific). Packaged-build checks below were performed November 26. [HaloBattery 1.18.0 stable](https://github.com/HeyOkay/HaloBattery/releases/tag/v1.18.0) includes guarded A1 diagnostics from [PR #479](https://github.com/HeyOkay/HaloBattery/pull/479) and startup guard fix [#587](https://github.com/HeyOkay/HaloBattery/pull/587). Normal 4K polling remains disabled; this is not a support-enabling or recovery-fix release.
 
 ## Verified stable diagnostic build
 
@@ -44,9 +44,11 @@ Janlhin's corrected timeout patch remains separate, software-tested evidence. Do
 
 ## Next evidence needed
 
-Identify what the official tool does when reporting resumes. An optional capture method is prepared, not executed: prepare receiver-only USB capture before a failure, record one natural failure, check whether reopening HaloBattery alone restores it, then capture vendor-tool-associated recovery with only one reader running at a time. No new test results or tester agreement are implied.
+The [December 5 upstream update](https://github.com/HeyOkay/HaloBattery/issues/324#issuecomment-7435916857) records the agreed capture approach; results are pending. During one naturally retained failure, record one explicit diagnostic before opening the official tool and one after it closes, with one reader at a time. Stop if the first diagnostic succeeds or transport blocks/fails. This replaces the earlier tray-reopen comparison; normal 4K polling remains held. No new hardware finding or recovery sequence is established.
 
-Keep raw captures private pending review. A display filter is not anonymization. Do not replay unknown vendor commands or add `0x0F` from the OP1w analogy. A recovery claim needs a captured failure, supported action, accepted readings afterward and repeatable behavior without unwanted wake/sleep changes.
+[casparas123 suggested examining notifications](https://github.com/HeyOkay/HaloBattery/issues/324#issuecomment-7436780578) on `FF02:0001`, endpoint `0x82`, alongside feature traffic. [Vole section 4a](https://github.com/johanneszab/vole/blob/4ba29dea54b4628df03cfe2f94f4576c124afd80/re/PROTOCOL.md#4a-the-notification-channel) documents this on OP1 hardware; XM2w behavior and battery-fallback suitability remain unverified. The receiver-only capture already includes this endpoint if transfers are recorded. Missing events are inconclusive, especially without an active notification reader. [A separate listener remains deferred](https://github.com/HeyOkay/HaloBattery/issues/324#issuecomment-7436892637) until the capture results show whether one is needed.
+
+Keep raw captures private pending separate review and agreement. Do not add a listener, replay vendor commands or enable `0x0F` recovery on the strength of this lead. Notifications alone do not establish the stall cause, reading freshness or a safe recovery method.
 
 ## Downloads and context
 
