@@ -19,6 +19,14 @@ These are specific units and firmware, not lineup-wide validation. See the [appr
 
 The correction uses `FF01:0002`, report `0xA1`, identity `0x0E` and battery `0xB4`. Failed-status payloads are rejected. Earlier test builds withheld the wired percentage; the replacement diagnostic also withholds it and labels cable-based charging as inference, not a verified charging flag. Successful replies have no verified command/sequence correlation, so stale successes can pass framing and repeated-value checks. Sample agreement does not prove freshness. No automatic `0x0F` recovery is implemented.
 
+## OP1w 4K v2: identification and battery fluctuations
+
+Evidence added December 14, 2026 (Pacific).
+
+In [upstream #775](https://github.com/HeyOkay/HaloBattery/issues/775#issuecomment-7718977430), the maintainer identified the wired mouse as `3367:1984` and the shared receiver as `3367:1970`. Recognition is planned when the held reader is re-enabled; this is not verified HaloBattery support.
+
+The owner reported official-tool readings fluctuating between 25% and 30%, with the mouse LED also changing. This suggests device-side battery estimation variability. It does **not** demonstrate the persistent communication stall described below. No HaloBattery battery-reading test was reported for this model.
+
 ## Latest public hardware evidence
 
 [Mqtteo0's November 13 report and paired diagnostics](https://github.com/ahmedkhursheed23/HaloBattery/issues/48#issuecomment-6849573528) identify the original-model **bounded-r1** build:
